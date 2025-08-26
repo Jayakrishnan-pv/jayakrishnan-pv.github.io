@@ -51,11 +51,6 @@ export type BootingScreenProps = {
 
 export type MainContentProps = {
   isBooting: boolean;
-  email: string;
-  setEmail: (val: string) => void;
-  handleSubmit: () => void;
-  isSubmitted: boolean;
-  errorMessage: string;
 };
 
 export type WindowState = {
@@ -65,14 +60,4 @@ export type WindowState = {
 };
 
 export type TerminalWindowProps = {
-  windowState: WindowState;
-  handleWindowState: (action: "minimize" | "maximize" | "close") => void;
-  isBooting: boolean;
-  progress: number;
-  setIsBooting: (v: boolean) => void;
-  email: string;
-  setEmail: (val: string) => void;
-  handleSubmit: () => void;
-  isSubmitted: boolean;
-  errorMessage: string;
 };

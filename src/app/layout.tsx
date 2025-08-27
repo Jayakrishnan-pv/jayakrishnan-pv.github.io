@@ -78,21 +78,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen max-w-[1440px] mx-auto bg-gray-50 text-gray-900 antialiased">
         {children}
-        <footer className="w-full py-6 flex items-center justify-center">
-          <div className="flex items-center gap-4 text-sm text-gray-600">
-            <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-              GitHub
-            </a>
-            <span>•</span>
-            <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              LinkedIn
-            </a>
-            <span>•</span>
-            <a href={SOCIAL_LINKS.email} aria-label="Email">
-              Email
-            </a>
-          </div>
-        </footer>
       </body>
     </html>
   );

@@ -76,9 +76,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen antialiased">
+      <body className="min-h-screen antialiased selection:bg-sky-300/25 selection:text-sky-200">
         {children}
       </body>
     </html>
   );
 }
+

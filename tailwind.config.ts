@@ -8,6 +8,8 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      fontFamily: { sans: ['Inter','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+      colors: { 'ice-white':'#eaf6ff', accent:'#7dd3fc', surface:'#08090c', bg:'#000000', border:'rgb(255 255 255 / 0.1)' },
       borderRadius: {
         DEFAULT: 'var(--radius)',
       },
@@ -17,3 +19,4 @@ const config: Config = {
 };
 
 export default config;
+

@@ -1,51 +1,516 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Jayakrishnan P.V. • Software Developer</title><meta name="description" content="Web, mobile and DevOps experience of Jayakrishnan P.V."><style>*{box-sizing:border-box;margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-decoration:none}button{border:0;cursor:pointer}dialog{margin:auto}</style><link rel="stylesheet" href="/src/app/portfolio.css"><style>@font-face{font-family:GeistLocal;src:url(/public/geist.woff2) format("woff2");font-weight:100 900;font-display:swap} .portfolio{--font:GeistLocal}.portfolio header::before{background-image:url(/public/ridge.webp)}.tools span{background-image:url(/public/glass/stack.webp)}</style></head><body>
-<main class="portfolio">
-      <header>
-        <p>Software Developer</p>
-        <h1>Jayakrishnan P.V.</h1>
-        <p>From code to cloud.</p>
-        <button id="view-resume" type="button" aria-haspopup="dialog" aria-controls="resume">View résumé ↗</button>
-      </header>
-      <section class="tools">
-        <h2>Tech stack</h2>
-        <ul><li><span aria-hidden="true" style="background-position-x:0%"></span>React</li>
-<li><span aria-hidden="true" style="background-position-x:14.285714285714286%"></span>Next.js</li>
-<li><span aria-hidden="true" style="background-position-x:28.571428571428573%"></span>TypeScript</li>
-<li><span aria-hidden="true" style="background-position-x:42.857142857142854%"></span>React Native</li>
-<li><span aria-hidden="true" style="background-position-x:57.142857142857146%"></span>Docker</li>
-<li><span aria-hidden="true" style="background-position-x:71.42857142857143%"></span>Supabase</li>
-<li><span aria-hidden="true" style="background-position-x:85.71428571428571%"></span>Frappe</li>
-<li><span aria-hidden="true" style="background-position-x:100%"></span>GitHub Actions</li></ul>
-      </section>
-      <section class="experience">
-        <h2>Expertise</h2>
-        <ul><li><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M3 5h18v12H3z M1 20h22"/></svg><strong>Web</strong>ERP dashboards and workflows</li>
-<li><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 2h12v20H6z M11 19h2"/></svg><strong>Mobile</strong>Cross-platform apps</li>
-<li><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg><strong>DevOps</strong>Automated deployments</li></ul>
-      </section>
-      <section class="workflow">
-        <h2>How I work</h2>
-        <ol><li><span aria-hidden="true" style="background-image:url(/public/glass/design.webp)"></span><strong>Design</strong>Map user flows</li>
-<li><span aria-hidden="true" style="background-image:url(/public/glass/build.webp)"></span><strong>Build</strong>Build components</li>
-<li><span aria-hidden="true" style="background-image:url(/public/glass/deploy.webp)"></span><strong>Deploy</strong>Automate releases</li></ol>
-      </section>
-      <footer>
-        <a href="mailto:jayakrishnanpv152@gmail.com">Email me ↗</a>
-        <a href="https://www.linkedin.com/in/jayakrishnanpv/">LinkedIn ↗</a>
-        <a href="https://github.com/Jayakrishnan-pv">GitHub ↗</a>
-      </footer>
-      <dialog id="resume" aria-labelledby="resume-title">
-        <h2 id="resume-title">Jayakrishnan P.V.</h2>
-        <p>Software Developer</p>
-        <a href="mailto:jayakrishnanpv152@gmail.com">jayakrishnanpv152@gmail.com</a>
-        <h3>Expertise</h3>
-        <p>I build ERP dashboards and workflows with React and Frappe, develop mobile apps with React Native and Expo, and automate deployments using Docker and GitHub Actions.</p>
-        <h3>Tech stack</h3>
-        <p>React · Next.js · TypeScript · React Native · Docker · Supabase · Frappe · GitHub Actions</p>
-        <form method="dialog">
-          <button type="button" id="print-resume">Print / Save PDF</button>
-          <button type="submit">Close</button>
-        </form>
-      </dialog>
-    <script defer src="/public/resume.js"></script></main></body></html>
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jayakrishnan (JK) — Full-Stack & DevOps Engineer</title>
+  
+  <link rel="stylesheet" href="/public/ui/site.css"></head><body class="antialiased selection:bg-sky-300/25 selection:text-sky-200">
+
+  <!-- Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-[2px] bg-neutral-950 z-50">
+    <div id="scroll-progress" class="h-full bg-sky-300 w-full scale-x-0 origin-left"></div>
+  </div>
+
+  <!-- Noise Overlay -->
+  <div class="fixed inset-0 noise-bg pointer-events-none z-40"></div>
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot" class="custom-cursor fixed top-0 left-0 w-2 h-2 bg-sky-300 rounded-full pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2 mix-blend-difference"></div>
+  <div id="cursor-ring" class="custom-cursor fixed top-0 left-0 w-9 h-9 border border-zinc-400/40 rounded-full pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2 transition-[width,height,border-color] duration-200"></div>
+
+  <!-- Toast Notification for Clipboard Copy -->
+  <div role="status" id="copy-toast" class="fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-black/95 border border-sky-300/40 text-sky-300 font-mono text-xs flex items-center gap-2 shadow-2xl opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+    <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+    <span>Email copied to clipboard</span>
+  </div>
+
+  <!-- Floating Minimal Navigation -->
+  <header class="fixed top-5 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-[1440px]">
+    <nav class="flex items-center justify-between px-5 py-3 rounded-full bg-black/85 backdrop-blur-md border border-white/[0.1] shadow-lg">
+      <a href="#top" class="nav-link font-mono text-sm font-medium tracking-tight flex items-center gap-2.5 group" data-magnetic="">
+        <span class="w-2 h-2 rounded-full bg-sky-300 animate-pulse"></span>
+        <span class="text-ice-white group-hover:text-sky-300 transition-colors">jk.dev</span>
+        <span class="hidden sm:inline-block text-zinc-500 text-xs font-normal">// jayakrishnan</span>
+      </a>
+      
+      <div class="hidden md:flex items-center gap-8 text-xs font-mono text-zinc-400">
+        <a href="#architecture" class="nav-link hover:text-ice-white transition-colors py-1" data-magnetic="">01 // STACK</a>
+        <a href="#work" class="nav-link hover:text-ice-white transition-colors py-1" data-magnetic="">02 // WORK</a>
+        <a href="#process" class="nav-link hover:text-ice-white transition-colors py-1" data-magnetic="">03 // PIPELINE</a>
+        <a href="#contact" class="nav-link hover:text-ice-white transition-colors py-1" data-magnetic="">04 // CONTACT</a>
+      </div>
+
+      <a href="#contact" class="nav-link px-3.5 py-1.5 rounded-full bg-ice-white text-black font-mono text-xs font-medium hover:bg-sky-300 transition-colors" data-magnetic="">
+        INIT_PROJECT()
+      </a>
+    </nav>
+  </header>
+
+  <main id="top" class="grid-bg relative">
+
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative min-h-screen flex flex-col justify-center px-6 md:px-12 max-w-[1440px] mx-auto pt-28 pb-[clamp(36px,5vw,60px)]">
+      
+      <!-- System Status Pill -->
+      <div class="hero-fade opacity-0 translate-y-4 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-white/[0.1] bg-neutral-950/80 w-fit mb-8 font-mono text-xs text-zinc-400">
+        <svg aria-hidden="true" class="w-3.5 h-3.5 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" x2="20" y1="19" y2="19"></line></svg>
+        <span>JAYAKRISHNAN (JK) // FULL-STACK &amp; DEVOPS ENGINEER</span>
+      </div>
+
+      <!-- Kinetic Staggered Headline -->
+      <h1 class="text-4xl sm:text-6xl md:text-8xl font-semibold tracking-tighter leading-[0.96] text-ice-white mb-8">
+        <span class="line-mask"><span class="line-inner">Engineering</span></span>
+        <span class="line-mask"><span class="line-inner text-zinc-500">resilient systems</span></span>
+        <span class="line-mask"><span class="line-inner">&amp; fluid interfaces.</span></span>
+      </h1>
+
+      <div class="grid md:grid-cols-12 gap-8 items-end mt-4">
+        <p class="hero-fade opacity-0 translate-y-4 md:col-span-7 text-base md:text-lg text-zinc-400 font-light leading-relaxed max-w-xl">
+          Hi, I'm <span class="text-ice-white font-normal">Jayakrishnan</span>. I architect end-to-end web &amp; mobile applications, high-throughput APIs, ERP integrations, and self-hosted Linux cloud infrastructure with zero-downtime precision.
+        </p>
+
+        <div class="hero-fade opacity-0 translate-y-4 md:col-span-5 flex flex-wrap md:justify-end gap-3.5">
+          <a href="#work" class="nav-link inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-ice-white text-black font-medium text-sm hover:bg-sky-300 transition-colors" data-magnetic="">
+            <span>Explore Work</span>
+            <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10"></path><path d="M17 7v10H7"></path></svg>
+          </a>
+          <a href="#architecture" class="nav-link inline-flex items-center gap-2 px-5 py-3.5 rounded-full border border-white/15 bg-neutral-950/80 text-zinc-200 font-mono text-xs hover:border-sky-300/60 transition-colors" data-magnetic="">
+            <svg aria-hidden="true" class="w-3.5 h-3.5 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="6" y1="3" y2="15"></line><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>
+            <span>inspect_stack()</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Telemetry Indicator -->
+      <div class="hero-fade opacity-0 mt-16 md:mt-24 pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+        <span class="flex items-center gap-2">
+          <svg aria-hidden="true" class="w-3.5 h-3.5 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="7"></rect><path d="M12 6v4"></path></svg>
+          SCROLL TO EXPERIENCE VELOCITY PHYSICS
+        </span>
+        <span id="scroll-velocity-readout" class="text-sky-300/90">VEL: 0.00 px/f</span>
+      </div>
+    </section>
+
+    <!-- ================= VELOCITY MARQUEE ================= -->
+    <div class="py-5 border-y border-white/[0.08] bg-black/90 overflow-hidden select-none">
+      <div id="marquee-track" class="flex whitespace-nowrap gap-12 font-mono text-xs tracking-widest uppercase text-zinc-400 w-max">
+        <div class="flex items-center gap-12 shrink-0">
+          <span>NEXT.JS // ASTRO</span><span class="text-sky-300">✦</span>
+          <span>REACT NATIVE &amp; EXPO</span><span class="text-sky-300">✦</span>
+          <span>FASTAPI &amp; NESTJS</span><span class="text-sky-300">✦</span>
+          <span>FRAPPE &amp; ERPNEXT</span><span class="text-sky-300">✦</span>
+          <span>DOCKER &amp; TRAEFIK</span><span class="text-sky-300">✦</span>
+          <span>POSTGRESQL &amp; REDIS</span><span class="text-sky-300">✦</span>
+          <span>LINUX HARDENING</span><span class="text-sky-300">✦</span>
+        </div>
+        <div class="flex items-center gap-12 shrink-0" aria-hidden="true">
+          <span>NEXT.JS // ASTRO</span><span class="text-sky-300">✦</span>
+          <span>REACT NATIVE &amp; EXPO</span><span class="text-sky-300">✦</span>
+          <span>FASTAPI &amp; NESTJS</span><span class="text-sky-300">✦</span>
+          <span>FRAPPE &amp; ERPNEXT</span><span class="text-sky-300">✦</span>
+          <span>DOCKER &amp; TRAEFIK</span><span class="text-sky-300">✦</span>
+          <span>POSTGRESQL &amp; REDIS</span><span class="text-sky-300">✦</span>
+          <span>LINUX HARDENING</span><span class="text-sky-300">✦</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SCROLL-SCRUBBED STATEMENT ================= -->
+    <section class="py-[clamp(36px,5vw,60px)] px-6 md:px-12 max-w-[1440px] mx-auto">
+      <div class="font-mono text-xs text-sky-300 mb-6 tracking-widest uppercase">00 // Why Scroll Matters</div>
+      <p id="scrub-paragraph" class="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight leading-[1.22] text-ice-white">
+        Great software is not just static pixels on a viewport. It is the harmony between sub-millisecond database queries, deterministic container orchestration, and tactile micro-interactions that respond effortlessly to human intent.
+      </p>
+    </section>
+
+    <!-- ================= BENTO ARCHITECTURE GRID ================= -->
+    <section id="architecture" class="py-[clamp(36px,5vw,60px)] px-6 md:px-12 max-w-[1440px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+        <div>
+          <div class="font-mono text-xs text-sky-300 mb-3 tracking-widest uppercase">01 // Core Topology</div>
+          <h2 class="text-3xl md:text-5xl font-semibold tracking-tight">System Capabilities</h2>
+        </div>
+        <p class="font-mono text-xs text-zinc-500">HOVER CARDS FOR 3D PERSPECTIVE &amp; RADIAL SPOTLIGHT</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        
+        <!-- Bento Card 1: Frontend & Mobile (7 cols) -->
+        <div class="bento-card md:col-span-7 rounded-2xl p-7 md:p-8 flex flex-col justify-between min-h-[310px] reveal-card">
+          <div class="flex items-start justify-between relative z-10">
+            <div class="p-3 rounded-xl bg-black border border-white/10 text-sky-300">
+              <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"></path><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"></path><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"></path></svg>
+            </div>
+            <span class="font-mono text-xs text-zinc-500">LAYER_01 // CLIENT</span>
+          </div>
+          
+          <div class="my-8 relative z-10">
+            <h3 class="text-2xl font-medium mb-2.5 text-ice-white">Web &amp; Cross-Platform Mobile</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed max-w-lg">
+              Crafting reactive interfaces with Next.js, Astro, and Tailwind CSS, alongside native-grade iOS &amp; Android experiences powered by React Native (Expo), TanStack Query, and automated Maestro E2E UI testing.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-zinc-300 relative z-10">
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">Next.js / Astro</span>
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">Expo / React Native</span>
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">GSAP / Lenis</span>
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">Maestro E2E</span>
+          </div>
+        </div>
+
+        <!-- Bento Card 2: Cloud & DevOps (5 cols) -->
+        <div class="bento-card md:col-span-5 rounded-2xl p-7 md:p-8 flex flex-col justify-between min-h-[310px] reveal-card">
+          <div class="flex items-start justify-between relative z-10">
+            <div class="p-3 rounded-xl bg-black border border-white/10 text-sky-300">
+              <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg>
+            </div>
+            <span class="font-mono text-xs text-sky-300 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-300 animate-ping"></span> 99.98% UPTIME
+            </span>
+          </div>
+
+          <div class="my-6 relative z-10">
+            <h3 class="text-2xl font-medium mb-2.5 text-ice-white">Self-Hosted Cloud &amp; DevOps</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Hardened Ubuntu servers orchestrated with Docker Compose, Coolify, and Dokploy. Automated CI/CD via GitHub Actions and zero-trust SSL routing through Traefik &amp; Nginx.
+            </p>
+          </div>
+
+          <!-- Mini Live Terminal Decoration -->
+          <div class="p-3 rounded-lg bg-black/80 border border-white/[0.08] font-mono text-[11px] text-zinc-400 space-y-1 relative z-10">
+            <div class="flex justify-between"><span>$ docker ps --format "{{.Names}}"</span><span class="text-sky-300">OK</span></div>
+            <div class="text-zinc-500 truncate">traefik-proxy · api-gateway · redis-cache</div>
+          </div>
+        </div>
+
+        <!-- Bento Card 3: Backend & APIs (5 cols) -->
+        <div class="bento-card md:col-span-5 rounded-2xl p-7 md:p-8 flex flex-col justify-between min-h-[300px] reveal-card">
+          <div class="flex items-start justify-between relative z-10">
+            <div class="p-3 rounded-xl bg-black border border-white/10 text-sky-300">
+              <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="6" height="6" x="9" y="9" rx="1"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg>
+            </div>
+            <span class="font-mono text-xs text-zinc-500">LAYER_02 // CORE API</span>
+          </div>
+
+          <div class="my-6 relative z-10">
+            <h3 class="text-2xl font-medium mb-2.5 text-ice-white">Microservices &amp; Data</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              High-concurrency RESTful APIs built with FastAPI and NestJS, backed by PostgreSQL with Row-Level Security, Redis caching, and OpenCV image processing pipelines.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-zinc-300 relative z-10">
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">FastAPI / Python</span>
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">NestJS / Node</span>
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">PostgreSQL / Redis</span>
+          </div>
+        </div>
+
+        <!-- Bento Card 4: ERP & B2B Integrations (7 cols) -->
+        <div class="bento-card md:col-span-7 rounded-2xl p-7 md:p-8 flex flex-col justify-between min-h-[300px] reveal-card">
+          <div class="flex items-start justify-between relative z-10">
+            <div class="p-3 rounded-xl bg-black border border-white/10 text-sky-300">
+              <svg aria-hidden="true" class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg>
+            </div>
+            <span class="font-mono text-xs text-zinc-500">LAYER_03 // ENTERPRISE</span>
+          </div>
+
+          <div class="my-6 relative z-10">
+            <h3 class="text-2xl font-medium mb-2.5 text-ice-white">ERPNext &amp; FinTech Integrations</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed max-w-lg">
+              Custom Frappe Framework applications, automated multi-invoice B2B payment batching via OAuth JWT assertions, bi-directional accounting sync, and transactional messaging webhooks.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2 font-mono text-[11px] text-zinc-300 relative z-10">
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">Frappe / ERPNext</span>
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">OAuth 2.0 / JWT</span>
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">B2B Payment APIs</span>
+            <span class="px-2.5 py-1 rounded-md bg-black border border-white/[0.08]">MariaDB</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SELECTED WORK (SCROLL-DRIVEN 3D SCALING STACK + VELOCITY PHYSICS) ================= -->
+    <section id="work" class="py-[clamp(36px,5vw,60px)] px-6 md:px-12 max-w-[1440px] mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+        <div>
+          <div class="font-mono text-xs text-sky-300 mb-3 tracking-widest uppercase">02 // Production Deployments</div>
+          <h2 class="text-3xl md:text-5xl font-semibold tracking-tight">Selected Engineering</h2>
+        </div>
+        <p class="font-mono text-xs text-zinc-500">3D SCALING STACK // VELOCITY PHYSICS &amp; PARALLAX</p>
+      </div>
+
+      <div id="work-stack" class="stack-deck space-y-12 md:space-y-20 pb-8">
+        
+        <!-- Project 01 -->
+        <div class="stack-card-slot z-10" style="--stack-index: 0;">
+          <div class="stack-card-depth origin-top">
+            <div class="stack-card-arrive origin-bottom">
+              <article class="velocity-skew stack-card-surface group relative overflow-hidden rounded-3xl border border-white/[0.11] hover:border-sky-300/45 transition-colors">
+                <!-- Luminous Ice-Blue Top Rim -->
+                <div class="stack-card-rim absolute top-0 inset-x-0 h-[1px] pointer-events-none z-20"></div>
+                <!-- Depth Dimming Veil (animated as subsequent cards stack over) -->
+                <div class="stack-card-veil absolute inset-0 bg-black pointer-events-none opacity-0 z-30"></div>
+
+                <!-- Peeking Deck Index Tab Bar -->
+                <div class="flex items-center justify-between px-6 md:px-10 py-3 border-b border-white/[0.07] bg-black/60 font-mono text-[11px] tracking-wider">
+                  <div class="flex items-center gap-2.5 text-sky-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>
+                    <span>01 // FINTECH &amp; ERP AUTOMATION</span>
+                  </div>
+                  <span class="text-zinc-500 hidden sm:inline">DECK_LAYER [01 / 03]</span>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-8 items-center p-6 md:p-10">
+                  <div class="md:col-span-7 overflow-hidden rounded-2xl bg-black border border-white/[0.08] relative aspect-[16/10] flex items-center justify-center">
+                    <!-- Parallax Abstract Architecture Graphic -->
+                    <div class="parallax-inner w-[114%] h-[114%] bg-gradient-to-br from-sky-300/15 via-neutral-950 to-black p-6 md:p-8 flex flex-col justify-between">
+                      <div class="flex justify-between items-center font-mono text-xs text-zinc-500">
+                        <span>BATCH_ENGINE // JWT_AUTH</span>
+                        <span class="text-sky-300">STATUS: 200 OK</span>
+                      </div>
+                      <div class="my-auto space-y-2.5 font-mono text-xs">
+                        <div class="p-3 rounded-lg bg-black/90 border border-white/10 text-zinc-200 flex justify-between">
+                          <span>POST /api/v2/payment-drafts</span>
+                          <span class="text-sky-300">142ms</span>
+                        </div>
+                        <div class="p-3 rounded-lg bg-black/70 border border-white/5 text-zinc-400 flex justify-between">
+                          <span>VERIFY client_assertion (RS256)</span>
+                          <span class="text-sky-300">VALID</span>
+                        </div>
+                        <div class="p-3 rounded-lg bg-black/50 border border-white/5 text-zinc-500 flex justify-between">
+                          <span>SYNC ERPNext Ledger Entries</span>
+                          <span>COMMITTED</span>
+                        </div>
+                      </div>
+                      <div class="text-[11px] font-mono text-zinc-600">SHA256: 8f9d2a...e41b</div>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-5 space-y-4">
+                    <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-ice-white">Automated B2B Payment &amp; Ledger Sync Engine</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                      Engineered a zero-touch Python &amp; Frappe integration that aggregates multi-currency ERPNext invoices into automated B2B payment batches using cryptographic JWT client assertions and automated OAuth token rotation.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-[11px] text-zinc-400 pt-2">
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">Python</span>
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">Frappe / ERPNext</span>
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">OAuth 2.0 JWT</span>
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">Docker</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 02 -->
+        <div class="stack-card-slot z-20" style="--stack-index: 1;">
+          <div class="stack-card-depth origin-top">
+            <div class="stack-card-arrive origin-bottom">
+              <article class="velocity-skew stack-card-surface group relative overflow-hidden rounded-3xl border border-white/[0.11] hover:border-sky-300/45 transition-colors">
+                <!-- Luminous Ice-Blue Top Rim -->
+                <div class="stack-card-rim absolute top-0 inset-x-0 h-[1px] pointer-events-none z-20"></div>
+                <!-- Depth Dimming Veil -->
+                <div class="stack-card-veil absolute inset-0 bg-black pointer-events-none opacity-0 z-30"></div>
+
+                <!-- Peeking Deck Index Tab Bar -->
+                <div class="flex items-center justify-between px-6 md:px-10 py-3 border-b border-white/[0.07] bg-black/60 font-mono text-[11px] tracking-wider">
+                  <div class="flex items-center gap-2.5 text-sky-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>
+                    <span>02 // COMPUTER VISION MICROSERVICE</span>
+                  </div>
+                  <span class="text-zinc-500 hidden sm:inline">DECK_LAYER [02 / 03]</span>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-8 items-center p-6 md:p-10">
+                  <div class="md:col-span-5 md:order-1 order-2 space-y-4">
+                    <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-ice-white">Document Boundary &amp; Perspective Pipeline</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                      Containerized FastAPI microservice utilizing OpenCV and Pillow for automated document edge detection, perspective warp correction, deskewing, and adaptive thresholding—deployed on hardened Coolify infrastructure.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-[11px] text-zinc-400 pt-2">
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">FastAPI</span>
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">OpenCV</span>
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">Gunicorn</span>
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">Coolify</span>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-7 md:order-2 order-1 overflow-hidden rounded-2xl bg-black border border-white/[0.08] relative aspect-[16/10] flex items-center justify-center">
+                    <div class="parallax-inner w-[114%] h-[114%] bg-gradient-to-bl from-sky-300/15 via-neutral-950 to-black p-6 md:p-8 flex flex-col justify-between">
+                      <div class="flex justify-between items-center font-mono text-xs text-zinc-500">
+                        <span>CV2_PIPELINE // WORKERS: 4</span>
+                        <span class="text-sky-300">HEALTH: PASSING</span>
+                      </div>
+                      <div class="my-auto grid grid-cols-3 gap-3 font-mono text-[11px] text-center">
+                        <div class="p-3.5 rounded-xl bg-black/85 border border-white/10">
+                          <div class="text-zinc-500 mb-1">STEP 01</div>
+                          <div class="text-zinc-200">Canny Edge</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-black/85 border border-sky-300/40">
+                          <div class="text-sky-300 mb-1">STEP 02</div>
+                          <div class="text-zinc-200">4-Point Warp</div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-black/85 border border-white/10">
+                          <div class="text-zinc-500 mb-1">STEP 03</div>
+                          <div class="text-zinc-200">CLAHE Norm</div>
+                        </div>
+                      </div>
+                      <div class="text-[11px] font-mono text-zinc-600">CONTAINER: ghcr.io/vision-preprocess:latest</div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 03 -->
+        <div class="stack-card-slot z-30" style="--stack-index: 2;">
+          <div class="stack-card-depth origin-top">
+            <div class="stack-card-arrive origin-bottom">
+              <article class="velocity-skew stack-card-surface group relative overflow-hidden rounded-3xl border border-white/[0.11] hover:border-sky-300/45 transition-colors">
+                <!-- Luminous Ice-Blue Top Rim -->
+                <div class="stack-card-rim absolute top-0 inset-x-0 h-[1px] pointer-events-none z-20"></div>
+                <!-- Depth Dimming Veil -->
+                <div class="stack-card-veil absolute inset-0 bg-black pointer-events-none opacity-0 z-30"></div>
+
+                <!-- Peeking Deck Index Tab Bar -->
+                <div class="flex items-center justify-between px-6 md:px-10 py-3 border-b border-white/[0.07] bg-black/60 font-mono text-[11px] tracking-wider">
+                  <div class="flex items-center gap-2.5 text-sky-300">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>
+                    <span>03 // COLLABORATION &amp; MOBILE ARCHITECTURE</span>
+                  </div>
+                  <span class="text-zinc-500 hidden sm:inline">DECK_LAYER [03 / 03]</span>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-8 items-center p-6 md:p-10">
+                  <div class="md:col-span-7 overflow-hidden rounded-2xl bg-black border border-white/[0.08] relative aspect-[16/10] flex items-center justify-center">
+                    <div class="parallax-inner w-[114%] h-[114%] bg-gradient-to-tr from-sky-300/15 via-neutral-950 to-black p-6 md:p-8 flex flex-col justify-between">
+                      <div class="flex justify-between items-center font-mono text-xs text-zinc-500">
+                        <span>WORKSPACE_OS // REALTIME</span>
+                        <span class="text-sky-300">WS: CONNECTED</span>
+                      </div>
+                      <div class="my-auto grid grid-cols-2 gap-4 font-mono text-xs">
+                        <div class="p-4 rounded-xl bg-black/90 border border-white/10 space-y-2">
+                          <div class="text-zinc-400 text-[10px]">GANTT &amp; MILESTONES</div>
+                          <div class="h-2 bg-sky-300/85 rounded w-4/5"></div>
+                          <div class="h-2 bg-zinc-700 rounded w-3/5"></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-black/90 border border-white/10 space-y-2">
+                          <div class="text-zinc-400 text-[10px]">MAESTRO E2E SUITE</div>
+                          <div class="text-sky-300">✓ auth_flow.yaml</div>
+                          <div class="text-sky-300">✓ sync_state.yaml</div>
+                        </div>
+                      </div>
+                      <div class="text-[11px] font-mono text-zinc-600">STACK: Expo SDK · TanStack · Supabase</div>
+                    </div>
+                  </div>
+
+                  <div class="md:col-span-5 space-y-4">
+                    <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-ice-white">Client &amp; Developer Relationship Platform</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                      Unified project management and mobile companion suite featuring interactive Kanban &amp; Gantt timelines, token-gated client invite links, automated milestone invoicing, and deterministic iOS simulator E2E test suites.
+                    </p>
+                    <div class="flex flex-wrap gap-2 font-mono text-[11px] text-zinc-400 pt-2">
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">React Native / Expo</span>
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">Zustand</span>
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">Supabase RLS</span>
+                      <span class="px-2.5 py-1 rounded bg-black border border-white/10">Maestro</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= SCROLL-LINKED DEPLOYMENT TIMELINE ================= -->
+    <section id="process" class="py-[clamp(36px,5vw,60px)] px-6 md:px-12 max-w-[1440px] mx-auto">
+      <div class="mb-16">
+        <div class="font-mono text-xs text-sky-300 mb-3 tracking-widest uppercase">03 // Execution Pipeline</div>
+        <h2 class="text-3xl md:text-5xl font-semibold tracking-tight">From Commit to Production</h2>
+      </div>
+
+      <div class="relative pl-8 md:pl-12 border-l border-zinc-800 space-y-16" id="timeline-container">
+        <!-- Animated Progress Spine -->
+        <div id="timeline-spine" class="absolute top-0 left-[-1px] w-[2px] bg-sky-300 h-0 origin-top"></div>
+
+        <div class="timeline-step relative">
+          <span class="absolute -left-[37px] md:-left-[53px] top-1 w-3 h-3 rounded-full bg-black border-2 border-sky-300"></span>
+          <div class="font-mono text-xs text-sky-300 mb-1">STAGE 01 // DESIGN &amp; SCHEMA</div>
+          <h3 class="text-xl font-medium text-ice-white mb-2">Type-Safe Contracts &amp; Database Modeling</h3>
+          <p class="text-sm text-zinc-400 max-w-2xl leading-relaxed">
+            Every system starts with strict DTO validation, normalized PostgreSQL/MariaDB schemas, Row-Level Security policies, and component tokens mapped directly from Figma specifications.
+          </p>
+        </div>
+
+        <div class="timeline-step relative">
+          <span class="absolute -left-[37px] md:-left-[53px] top-1 w-3 h-3 rounded-full bg-black border-2 border-zinc-600"></span>
+          <div class="font-mono text-xs text-sky-300 mb-1">STAGE 02 // AUTOMATED VERIFICATION</div>
+          <h3 class="text-xl font-medium text-ice-white mb-2">CI Pipelines &amp; Maestro UI Automation</h3>
+          <p class="text-sm text-zinc-400 max-w-2xl leading-relaxed">
+            GitHub Actions compile multi-stage Docker images, push artifacts to GHCR, and run reproducible end-to-end Maestro YAML flows across mobile and web viewports.
+          </p>
+        </div>
+
+        <div class="timeline-step relative">
+          <span class="absolute -left-[37px] md:-left-[53px] top-1 w-3 h-3 rounded-full bg-black border-2 border-zinc-600"></span>
+          <div class="font-mono text-xs text-sky-300 mb-1">STAGE 03 // HARDENED ORCHESTRATION</div>
+          <h3 class="text-xl font-medium text-ice-white mb-2">Zero-Downtime Container Rollout</h3>
+          <p class="text-sm text-zinc-400 max-w-2xl leading-relaxed">
+            Deployed onto UFW/Fail2Ban-hardened Linux nodes behind Traefik reverse proxies with automated Let's Encrypt TLS termination, healthchecks, and Redis cache warming.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER / CONTACT ================= -->
+    <footer id="contact" class="py-[clamp(36px,5vw,60px)] px-6 md:px-12 border-t border-white/[0.1] bg-black">
+      <div class="max-w-[1440px] mx-auto flex flex-col justify-between min-h-[45vh]">
+        
+        <div class="space-y-5">
+          <div class="font-mono text-xs text-sky-300 tracking-widest uppercase">04 // Initiate Handshake</div>
+          <h2 class="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-tighter text-ice-white max-w-3xl">
+            Ready to architect your next system with JK?
+          </h2>
+        </div>
+
+        <div class="my-12 flex flex-wrap gap-4">
+          <button id="copy-email-btn" type="button" class="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-sky-300 text-black font-mono text-sm font-medium hover:bg-sky-200 transition-colors" data-magnetic="">
+            <svg aria-hidden="true" class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+            <span>jayakrishnanpv152@gmail.com</span>
+          </button>
+          <a href="#top" class="nav-link inline-flex items-center gap-2 px-6 py-4 rounded-full border border-white/15 bg-neutral-950 text-zinc-200 font-mono text-sm hover:border-sky-300/60 transition-colors" data-magnetic="">
+            <svg aria-hidden="true" class="w-4 h-4 text-sky-300" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+            <span>Back to Top</span>
+          </a>
+        </div>
+
+        <div class="pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs text-zinc-500">
+          <div>© <span id="year"></span> JAYAKRISHNAN (JK) // ALL SYSTEMS OPERATIONAL</div>
+          <div class="flex items-center gap-6">
+            <span>LATENCY: 12ms</span>
+            <span>LENIS + GSAP SCROLLTRIGGER</span>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </main>
+
+  <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script defer src="/public/ui/motion.js"></script></body></html>

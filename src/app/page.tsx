@@ -37,7 +37,7 @@ export default function HomePage() {
         <h2>How I work</h2>
         <ol>{steps.map(([name, detail]) => (
           <li key={name}>
-            <span aria-hidden style={{backgroundImage: "url(/" + name.toLowerCase() + ".webp)"}}/>
+            <span aria-hidden style={{backgroundImage: "url(/glass/" + name.toLowerCase() + ".webp)"}}/>
             <strong>{name}</strong>{detail}
           </li>
         ))}</ol>

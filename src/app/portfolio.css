@@ -174,3 +174,4 @@ html:not(.motion) .custom-cursor{display:none}
   *{animation:none!important;transition:none!important}
   .stack-card-slot{position:relative;top:auto}
 }
+section[id],footer[id]{scroll-margin-top:5rem}

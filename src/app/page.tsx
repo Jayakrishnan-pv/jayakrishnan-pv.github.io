@@ -1,3 +1,4 @@
+import Script from "next/script";
 import "./portfolio.css";
 
 export default function HomePage() {
@@ -415,9 +416,6 @@ export default function HomePage() {
       </div>
     </footer>
   </main>
-  <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="/ui/motion.js"></script>
+  <Script src="/ui/portfolio-motion.js" strategy="afterInteractive" />
   </>);
 }

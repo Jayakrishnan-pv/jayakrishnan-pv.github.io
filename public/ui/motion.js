@@ -1,5 +1,4 @@
-
-    window.addEventListener('DOMContentLoaded', () => {
+(() => {
       // Initialize Lucide Icons & Year
       
       document.getElementById('year').textContent = new Date().getFullYear();
@@ -328,5 +327,4 @@
           }
         });
       });
-    });
-  
+    })();

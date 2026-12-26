@@ -15,8 +15,8 @@ export default function HomePage() {
       <header>
         <p>Software Developer</p>
         <h1>Jayakrishnan P.V.</h1>
-        <em>From code to cloud.</em>
-        <button type="button" {...{ command: "show-modal", commandfor: "resume" }}>View résumé ↗</button>
+        <p>From code to cloud.</p>
+        <button id="view-resume" type="button" aria-haspopup="dialog" aria-controls="resume">View résumé ↗</button>
       </header>
       <section className="tools">
         <h2>Tech stack</h2>
@@ -25,7 +25,7 @@ export default function HomePage() {
         ))}</ul>
       </section>
       <section className="experience">
-        <h2>Experience</h2>
+        <h2>Expertise</h2>
         <ul>{areas.map(([name, detail, path]) => (
           <li key={name}>
             <svg aria-hidden width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d={path}/></svg>
@@ -43,7 +43,7 @@ export default function HomePage() {
         ))}</ol>
       </section>
       <footer>
-        <a href={links.email}>✉　Email me ↗</a>
+        <a href={links.email}>Email me ↗</a>
         <a href={links.linkedin}>LinkedIn ↗</a>
         <a href={links.github}>GitHub ↗</a>
       </footer>
@@ -51,14 +51,17 @@ export default function HomePage() {
         <h2 id="resume-title">Jayakrishnan P.V.</h2>
         <p>Software Developer</p>
         <a href={links.email}>{links.email.slice(7)}</a>
-        <h3>Experience</h3>
+        <h3>Expertise</h3>
         <p>I build ERP dashboards and workflows with React and Frappe, develop mobile apps with React Native and Expo, and automate deployments using Docker and GitHub Actions.</p>
         <h3>Tech stack</h3>
         <p>{stack.join(" · ")}</p>
-        <div>
-          <form method="dialog"><button type="submit">Close</button></form>
-        </div>
+        <form method="dialog">
+          <button type="button" id="print-resume">Print / Save PDF</button>
+          <button type="submit">Close</button>
+        </form>
       </dialog>
+    <script defer src="/resume.js" />
     </main>
   );
 }
+

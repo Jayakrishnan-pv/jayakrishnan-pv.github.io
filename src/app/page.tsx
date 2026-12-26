@@ -1,6 +1,3 @@
-"use client";
-
-import { useRef } from "react";
 import { SOCIAL_LINKS as links } from "@/constants/site";
 import "./portfolio.css";
 
@@ -13,14 +10,13 @@ const areas = [
 const steps = [["Design", "Map user flows"], ["Build", "Build components"], ["Deploy", "Automate releases"]];
 
 export default function HomePage() {
-  const resume = useRef<HTMLDialogElement>(null);
   return (
     <main className="portfolio">
       <header>
         <p>Software Developer</p>
         <h1>Jayakrishnan P.V.</h1>
         <em>From code to cloud.</em>
-        <button onClick={() => resume.current?.showModal()}>View résumé ↗</button>
+        <button type="button" {...{ command: "show-modal", commandfor: "resume" }}>View résumé ↗</button>
       </header>
       <section className="tools">
         <h2>Tech stack</h2>
@@ -51,7 +47,7 @@ export default function HomePage() {
         <a href={links.linkedin}>LinkedIn ↗</a>
         <a href={links.github}>GitHub ↗</a>
       </footer>
-      <dialog ref={resume} aria-labelledby="resume-title">
+      <dialog id="resume" aria-labelledby="resume-title">
         <h2 id="resume-title">Jayakrishnan P.V.</h2>
         <p>Software Developer</p>
         <a href={links.email}>{links.email.slice(7)}</a>
@@ -60,8 +56,7 @@ export default function HomePage() {
         <h3>Tech stack</h3>
         <p>{stack.join(" · ")}</p>
         <div>
-          <button onClick={() => window.print()}>Print / Save PDF</button>
-          <button onClick={() => resume.current?.close()}>Close</button>
+          <form method="dialog"><button type="submit">Close</button></form>
         </div>
       </dialog>
     </main>

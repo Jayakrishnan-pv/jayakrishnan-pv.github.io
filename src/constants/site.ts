@@ -2,7 +2,7 @@ export const SITE = {
   name: 'Jayakrishnan P.V – Portfolio',
   title: 'Jayakrishnan P.V',
   description:
-    'Software Developer and Problem Solver. Portfolio showcasing projects, experience, and contact details.',
+    'Software developer building ERP dashboards, mobile apps and automated deployments.',
   url: 'https://jayakrishnan-pv.github.io',
   locale: 'en_US',
   creator: '@jayakrishnanpv',
@@ -19,7 +19,7 @@ export const SITE = {
     'Webflow',
   ],
   ogImage:
-    'https://avatars.githubusercontent.com/u/57488479?v=4',
+    'https://jayakrishnan-pv.github.io/ridge.webp',
 } as const;
 
 export const NAV_ITEMS = [

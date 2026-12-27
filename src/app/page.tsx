@@ -2,18 +2,15 @@ import { SOCIAL_LINKS as links } from "@/constants/site";
 import Interactions from "./Interactions";
 import "./portfolio.css";
 const navigation = [["architecture","Stack"],["work","Work"],["process","Process"],["contact","Contact"]];
-function NavigationLinks({ desktop = false }) {
+function NavigationLinks() {
   return <>{navigation.map(([id,label], i) => (
-    <a key={id} href={"#"+id} data-magnetic={desktop ? "" : undefined}>
-      {desktop ? `0${i+1} // ${id === "process" ? "PIPELINE" : label.toUpperCase()}` : label}
+    <a key={id} href={"#"+id} data-magnetic="">
+      {`0${i+1} // ${id === "process" ? "PIPELINE" : label.toUpperCase()}`}
     </a>
   ))}</>;
 }
 export default function HomePage() {
   return (<>
-  <div className="fixed top-0 left-0 right-0 h-[2px] bg-neutral-950 z-50">
-    <div id="scroll-progress" className="h-full bg-sky-300 w-full scale-x-0 origin-left"></div>
-  </div>
   <div className="fixed inset-0 noise-bg pointer-events-none z-40"></div>
   <div id="cursor-dot" className="custom-cursor fixed top-0 left-0 w-2 h-2 bg-sky-300 rounded-full pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2 mix-blend-difference"></div>
   <div id="cursor-ring" className="custom-cursor fixed top-0 left-0 w-9 h-9 border border-zinc-400/40 rounded-full pointer-events-none z-50 -translate-x-1/2 -translate-y-1/2 transition-[width,height,border-color] duration-200"></div>
@@ -24,9 +21,8 @@ export default function HomePage() {
 <header className="site-nav">
   <nav aria-label="Main">
     <a className="brand" data-magnetic="" href="#top"><span className="animate-pulse" aria-hidden="true" />jk.dev<small>{"// jayakrishnan"}</small></a>
-    <div className="nav-links"><NavigationLinks desktop /></div>
+    <div className="nav-links"><NavigationLinks /></div>
     <a className="nav-cta" data-magnetic="" href="#contact">INIT_PROJECT()</a>
-    <details><summary>Menu</summary><div><NavigationLinks /></div></details>
   </nav>
 </header>
 <main id="top" className="grid-bg relative">

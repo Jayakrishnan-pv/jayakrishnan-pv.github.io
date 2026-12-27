@@ -194,11 +194,10 @@ body {background:#050505;color:var(--ink)}
 .site-nav nav .brand:hover {color:#7dd3fc}
 .site-nav small {font-size:.75rem;font-weight:400;color:#71717a}
 @media(max-width:61rem){.site-nav small{display:none}.site-nav .nav-links{gap:1rem}}
-.site-nav :is(a,summary),footer :is(a,button),.pill {display:inline-flex;align-items:center;min-height:2.75rem;font-size:.9375rem;font-weight:500}
+.site-nav a,footer :is(a,button),.pill {display:inline-flex;align-items:center;min-height:2.75rem;font-size:.9375rem;font-weight:500}
 .site-nav nav .brand {color:#eaf6ff;letter-spacing:-.025em;font:500 .875rem 'JetBrains Mono',monospace;gap:.625rem}
 .brand span {width:.5rem;height:.5rem;border-radius:50%;background:var(--ice)}
 .nav-links,.social {gap:clamp(1rem,3vw,2.5rem);color:var(--copy)}
-.site-nav details {display:none}
 .pill,#copy-email-btn {padding:.75rem 1.2rem;border:1px solid #42474f;border-radius:3rem;gap:.625rem}
 .pill.primary {background:var(--ink);color:#050505;border-color:transparent}
 .nav-links a:hover,footer a:hover {color:var(--ice)}
@@ -233,11 +232,8 @@ body {background:#050505;color:var(--ink)}
 @media(max-width:48rem){
   .site-nav nav {padding:.35rem .85rem;gap:.6rem}
   .nav-links {display:none}
-  .site-nav details {display:block}
-  .site-nav summary {list-style:none;cursor:pointer}
-  .site-nav details div {position:absolute;right:0;top:calc(100% + .5rem);display:grid;background:#0c0e12;padding:.5rem 1.5rem;border-radius:1rem;border:1px solid var(--edge);width:12rem}
   .site-nav .nav-cta {margin-left:auto}
-  .site-nav :is(a,summary),.actions .pill {font-size:.875rem;padding-inline:.8rem}
+  .site-nav a,.actions .pill {font-size:.875rem;padding-inline:.8rem}
   .site-nav nav .brand {padding:0} .site-nav nav>a {min-height:2.75rem} .site-nav nav .nav-cta {min-height:2.125rem;padding-inline:.625rem}
   #top .parallax-inner {font-size:.75rem;padding-inline:.75rem}
   #top .parallax-inner .font-mono {font-size:.75rem}

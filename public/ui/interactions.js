@@ -1,19 +1,10 @@
 (() => {
-  const menu = document.querySelector(".site-nav details");
   document.addEventListener("click", event => {
-    if (event.target.closest("summary")) return;
-    menu.open = false;
     const link = event.target.closest('a[href^="#"]');
     if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
       const target = document.querySelector(link.hash);
       target.tabIndex = -1;
       target.focus({ preventScroll: true });
-    }
-  });
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && menu.open) {
-      menu.open = false;
-      menu.querySelector("summary").focus();
     }
   });
   const copy = document.querySelector("#copy-email-btn");
@@ -102,9 +93,7 @@
             let marqueePos = 0;
       let marqueeDir = -1;
 
-      lenis.on('scroll', ({ velocity, progress }) => {
-        // Top Scroll Progress Bar
-        gsap.set("#scroll-progress", { scaleX: progress });
+      lenis.on('scroll', ({ velocity }) => {
 
         // Dynamic Skew on Project Cards based on scroll speed
         const clampedSkew = gsap.utils.clamp(-3.2, 3.2, touch ? 0 : velocity * 0.07);

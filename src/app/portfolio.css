@@ -243,3 +243,9 @@ body {background:#050505;color:var(--ink)}
   #marquee-track {transform:none!important}
   .line-inner,.hero-fade,.reveal-card,.timeline-step {transform:none!important;opacity:1!important}
 }
+/* Keep text inside the visible window throughout the parallax travel. */
+.stack-card-surface .parallax-inner {padding-block:clamp(3rem,6vw,5rem)}
+@media(max-width:64rem){
+  .stack-card-surface .parallax-inner {padding-block:3.25rem}
+}
+.tags {font: .8125rem/1.5 'JetBrains Mono',monospace}

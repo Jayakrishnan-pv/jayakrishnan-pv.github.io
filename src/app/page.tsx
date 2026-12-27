@@ -32,7 +32,7 @@ export default function HomePage() {
     <p className="intro hero-fade">I build web and mobile apps, connect them to business systems and automate how they run in the cloud.</p>
     <div className="actions hero-fade">
       <a className="primary pill" href="#work" data-magnetic="">Explore Work <span aria-hidden="true">↘</span></a>
-      <a className="pill" href={links.email+"?subject=R%C3%A9sum%C3%A9%20request"} data-magnetic="">Request Résumé</a>
+      <a className="pill" href={links.email+"?subject=R%C3%A9sum%C3%A9%20request"} data-magnetic="">Request my résumé</a>
     </div>
   </section>
     <div className="py-5 border-y border-white/[0.08] bg-black/90 overflow-hidden select-none">

@@ -23,7 +23,11 @@
   });
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   reduce.addEventListener("change", () => location.reload());
-  if (reduce.matches) return;
+  const spine = document.getElementById("timeline-spine");
+  if (reduce.matches) {
+    if (spine) spine.style.height = "100%";
+    return;
+  }
   const engine = document.createElement("script");
   engine.src = new URL("scroll-engine.js", document.querySelector('script[src$="/ui/interactions.js"]').src).href;
   engine.onload = () => {
@@ -267,13 +271,27 @@
       });
 
       // 8. TIMELINE SPINE DRAW ON SCROLL
-      gsap.to("#timeline-spine", {
+      const timeline = document.getElementById("timeline-container");
+      if (!timeline || !spine) return;
+
+      // The footer can be too short to reach the usual viewport triggers.
+      // Keep a full draw interval and allow for fractional scroll rounding.
+      const pageTop = (element) => element.getBoundingClientRect().top + window.scrollY;
+      const timelineEnd = () => Math.max(0, Math.min(
+        pageTop(timeline) + timeline.offsetHeight - window.innerHeight * 0.6,
+        ScrollTrigger.maxScroll(window) - 6
+      ));
+
+      gsap.to(spine, {
         height: "100%",
         ease: "none",
         scrollTrigger: {
-          trigger: "#timeline-container",
-          start: "top 75%",
-          end: "bottom 60%",
+          trigger: timeline,
+          start: () => Math.min(
+            pageTop(timeline) - window.innerHeight * 0.75,
+            timelineEnd() - timeline.offsetHeight
+          ),
+          end: timelineEnd,
           scrub: true
         }
       });
@@ -285,7 +303,7 @@
           duration: 0.6,
           scrollTrigger: {
             trigger: step,
-            start: "top 80%",
+            start: () => Math.min(pageTop(step) - window.innerHeight * 0.8, timelineEnd() - 1),
             toggleActions: "play none none reverse"
           }
         });

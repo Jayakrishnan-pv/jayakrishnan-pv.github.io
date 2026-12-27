@@ -182,11 +182,20 @@ html:not(.motion) .custom-cursor{display:none}
   --gap:clamp(.75rem,1.4vw,1rem);
 }
 body {background:#050505;color:var(--ink)}
-.site-nav {position:fixed;top:1rem;left:50%;transform:translateX(-50%);width:min(92%,90rem);z-index:45}
+.site-nav {position:fixed;top:1.25rem;left:50%;transform:translateX(-50%);width:min(92%,90rem);z-index:45}
 .site-nav nav,.nav-links,.brand,.pill,.actions,.contact-row,.social {display:flex;align-items:center}
-.site-nav nav {background:#050505ed;border:1px solid var(--edge);border-radius:4rem;padding:.5rem .625rem .5rem 1.5rem;justify-content:space-between;backdrop-filter:blur(14px)}
+.site-nav nav {background:rgb(0 0 0/.85);border:1px solid rgb(255 255 255/.1);border-radius:4rem;padding:.75rem 1.25rem;justify-content:space-between;backdrop-filter:blur(12px);box-shadow:0 10px 15px -3px #0002;font-family:"JetBrains Mono",monospace}
+.site-nav nav>a,.site-nav .nav-links a {min-height:0;font-size:.75rem;line-height:1rem;transition:color .15s,background-color .15s}
+.site-nav .nav-links {gap:2rem;color:#a1a1aa}
+.site-nav .nav-links a {padding-block:.25rem;font-weight:400}
+.site-nav .nav-links a:hover {color:#eaf6ff}
+.site-nav .nav-cta {background:#eaf6ff;color:#000;border-radius:2rem;padding:.375rem .875rem}
+.site-nav .nav-cta:hover,.site-nav .brand span {background:#7dd3fc}
+.site-nav nav .brand:hover {color:#7dd3fc}
+.site-nav small {font-size:.75rem;font-weight:400;color:#71717a}
+@media(max-width:61rem){.site-nav small{display:none}.site-nav .nav-links{gap:1rem}}
 .site-nav :is(a,summary),footer :is(a,button),.pill {display:inline-flex;align-items:center;min-height:2.75rem;font-size:.9375rem;font-weight:500}
-.site-nav .brand {font:500 1rem 'JetBrains Mono',monospace;gap:.625rem}
+.site-nav nav .brand {color:#eaf6ff;letter-spacing:-.025em;font:500 .875rem 'JetBrains Mono',monospace;gap:.625rem}
 .brand span {width:.5rem;height:.5rem;border-radius:50%;background:var(--ice)}
 .nav-links,.social {gap:clamp(1rem,3vw,2.5rem);color:var(--copy)}
 .site-nav details {display:none}
@@ -227,9 +236,9 @@ body {background:#050505;color:var(--ink)}
   .site-nav details {display:block}
   .site-nav summary {list-style:none;cursor:pointer}
   .site-nav details div {position:absolute;right:0;top:calc(100% + .5rem);display:grid;background:#0c0e12;padding:.5rem 1.5rem;border-radius:1rem;border:1px solid var(--edge);width:12rem}
-  .site-nav .pill {margin-left:auto}
+  .site-nav .nav-cta {margin-left:auto}
   .site-nav :is(a,summary),.actions .pill {font-size:.875rem;padding-inline:.8rem}
-  .site-nav .brand {padding:0}
+  .site-nav nav .brand {padding:0} .site-nav nav>a {min-height:2.75rem} .site-nav nav .nav-cta {min-height:2.125rem;padding-inline:.625rem}
   #top .parallax-inner {font-size:.75rem;padding-inline:.75rem}
   #top .parallax-inner .font-mono {font-size:.75rem}
   .parallax-inner .grid>div {padding:.5rem}

@@ -2,8 +2,12 @@ import { SOCIAL_LINKS as links } from "@/constants/site";
 import Interactions from "./Interactions";
 import "./portfolio.css";
 const navigation = [["architecture","Stack"],["work","Work"],["process","Process"],["contact","Contact"]];
-function NavigationLinks(){
-  return <>{navigation.map(([id,label]) => <a key={id} href={"#"+id}>{label}</a>)}</>;
+function NavigationLinks({ desktop = false }) {
+  return <>{navigation.map(([id,label], i) => (
+    <a key={id} href={"#"+id} data-magnetic={desktop ? "" : undefined}>
+      {desktop ? `0${i+1} // ${id === "process" ? "PIPELINE" : label.toUpperCase()}` : label}
+    </a>
+  ))}</>;
 }
 export default function HomePage() {
   return (<>
@@ -19,9 +23,9 @@ export default function HomePage() {
   </div>
 <header className="site-nav">
   <nav aria-label="Main">
-    <a className="brand" href="#top"><span aria-hidden="true" />jk.dev</a>
-    <div className="nav-links"><NavigationLinks /></div>
-    <a className="pill primary" href="#contact">Let's Talk</a>
+    <a className="brand" data-magnetic="" href="#top"><span className="animate-pulse" aria-hidden="true" />jk.dev<small>{"// jayakrishnan"}</small></a>
+    <div className="nav-links"><NavigationLinks desktop /></div>
+    <a className="nav-cta" data-magnetic="" href="#contact">INIT_PROJECT()</a>
     <details><summary>Menu</summary><div><NavigationLinks /></div></details>
   </nav>
 </header>

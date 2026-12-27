@@ -29,7 +29,7 @@
     return;
   }
   const engine = document.createElement("script");
-  engine.src = new URL("scroll-engine.js", document.querySelector('script[src$="/ui/interactions.js"]').src).href;
+  engine.src = new URL("scroll-engine.js", document.querySelector('script[src*="/ui/interactions.js"]').src).href;
   engine.onload = () => {
     const touch = matchMedia("(pointer: coarse)").matches;
     gsap.registerPlugin(ScrollTrigger);
